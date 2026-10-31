@@ -3,30 +3,84 @@ using UnityEngine;
 
 public class Health : MonoBehaviour
 {
-    [SerializeField] private float _maxHealth = 100f;
-    private float _currentHealth;
+    [SerializeField] private AudioSource _audioSource;
+    [SerializeField] private AudioClip _hitSound;
 
-    public event Action<float, float> OnHealthChanged; // (current, max)
+    [SerializeField] private AudioSource _defeatAudioSource;
+    [SerializeField] private AudioClip _defeatSound;
+    [SerializeField] private GameObject _defeatText;
 
-    public float CurrentHealth => _currentHealth;
-    public float MaxHealth => _maxHealth;
+    [SerializeField] private float _hp = 100f;
+
+    public event Action<float, float> OnHealthChanged;
+
+    private float _maxHP;
+    private PlayerMoney _playerMoney;
+    private bool _defeatTriggered;
 
     private void Awake()
     {
-        _currentHealth = _maxHealth;
+        _maxHP = _hp;
     }
 
     private void Start()
     {
-        OnHealthChanged?.Invoke(_currentHealth, _maxHealth);
+        OnHealthChanged?.Invoke(_hp, _maxHP);
+
+        if (CompareTag("Enemy"))
+        {
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+
+            if (player != null)
+                _playerMoney = player.GetComponent<PlayerMoney>();
+        }
     }
 
-    public void TakeDamage(float amount)
+    public void TakeDamage(float damage)
     {
-        if (_currentHealth <= 0) return;
+        if (_hp <= 0)
+            return;
 
-        _currentHealth -= amount;
-        _currentHealth = Mathf.Clamp(_currentHealth, 0, _maxHealth);
-        OnHealthChanged?.Invoke(_currentHealth, _maxHealth);
+        if (CompareTag("Player") && _audioSource != null && _hitSound != null)
+        {
+            _audioSource.PlayOneShot(_hitSound);
+        }
+
+        _hp -= damage;
+        _hp = Mathf.Clamp(_hp, 0, _maxHP);
+
+        OnHealthChanged?.Invoke(_hp, _maxHP);
+
+        if (_hp <= 0 && !_defeatTriggered)
+        {
+            _defeatTriggered = true;
+
+            if (CompareTag("Enemy"))
+            {
+                if (_playerMoney != null)
+                    _playerMoney.AddCoins(1);
+
+                Destroy(gameObject);
+            }
+            else if (CompareTag("Player") || CompareTag("Base"))
+            {
+                if (_defeatText != null)
+                    _defeatText.SetActive(true);
+
+                if (_defeatAudioSource != null && _defeatSound != null)
+                    _defeatAudioSource.PlayOneShot(_defeatSound);
+
+                if (CompareTag("Player"))
+                {
+                    Time.timeScale = 0f;
+                    Cursor.lockState = CursorLockMode.None;
+                    Cursor.visible = true;
+                }
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
+        }
     }
 }

@@ -10,10 +10,21 @@ public class PlayerController : MonoBehaviour
     private Vector2 _move;
     private Vector2 _lookInput;
 
+    private void Start()
+    {
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
+    }
+
+    private void FixedUpdate()
+    {
+        Look();
+    }
+
     private void Update()
     {
         Move(_move);
-        Look();
+     
     }
 
     public void OnMove(InputAction.CallbackContext context)
@@ -40,6 +51,8 @@ public class PlayerController : MonoBehaviour
 
     private void Look()
     {
+        if (Cursor.visible)
+            return;
         float mouseX = _lookInput.x * _sensitivity * Time.deltaTime;
         float mouseY = _lookInput.y * _sensitivity * Time.deltaTime;
 
@@ -51,16 +64,6 @@ public class PlayerController : MonoBehaviour
             _cameraTransform.localRotation = Quaternion.Euler(_xRotation, 0f, 0f);
 
         transform.Rotate(Vector3.up * mouseX);
-    }
-
-    public void OnJump(InputAction.CallbackContext context)
-    {
-        
-    }
-
-    public void OnCrouch(InputAction.CallbackContext context)
-    {
-
     }
 
     public void OnAttack(InputAction.CallbackContext context)
