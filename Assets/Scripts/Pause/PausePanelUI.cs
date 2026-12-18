@@ -11,7 +11,13 @@ public class PausePanelUI : MonoBehaviour
 
     private void Update()
     {
-        if (GamePause.Instance.IsGameOver) return;
+        if (GamePause.Instance.IsGameOver)
+        {
+            if (_pausePanel.activeSelf)
+                _pausePanel.SetActive(false);
+            return;
+        }
+
         if (!Input.GetKeyDown(KeyCode.Escape)) return;
         if (GamePause.EscConsumedThisFrame) return;
 

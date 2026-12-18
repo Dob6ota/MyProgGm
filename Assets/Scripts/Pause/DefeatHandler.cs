@@ -5,17 +5,25 @@ public class DefeatHandler : MonoBehaviour
     [SerializeField] private Health _health;
     [SerializeField] private GameObject _defeatText;
 
-    [Tooltip("true - пауза (для игрока). false - только текст (для базы).")]
+    [Tooltip("true - пауза (игрок). false - только текст (база).")]
     [SerializeField] private bool _pauseGame = false;
+
+    private void Awake()
+    {
+        if (_health == null)
+            _health = GetComponent<Health>();
+    }
 
     private void OnEnable()
     {
-        _health.OnDeath += ShowDefeat;
+        if (_health != null)
+            _health.OnDeath += ShowDefeat;
     }
 
     private void OnDisable()
     {
-        _health.OnDeath -= ShowDefeat;
+        if (_health != null)
+            _health.OnDeath -= ShowDefeat;
     }
 
     private void ShowDefeat()
@@ -24,9 +32,8 @@ public class DefeatHandler : MonoBehaviour
             _defeatText.SetActive(true);
 
         if (_pauseGame)
-        {
-            GamePause.Instance.IsGameOver = true;
-            GamePause.Instance.Pause();
-        }
+            GamePause.Instance.SetGameOver();
+        else
+            GamePause.Instance.IsGameOver = true; // база тоже блокирует паузу
     }
 }
