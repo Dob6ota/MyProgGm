@@ -238,16 +238,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2a3929c7a2c49f46926ca00d37ea2ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LoaderSceneLvl
-  _rawImage: {fileID: 580310739}
-  _loadingText: {fileID: 1962189625}
-  _speed: 2
-  _startPosition: {x: 0, y: -1108, z: -766}
-  _targetPosition: {x: 0, y: 0, z: -766}
-  _fadeSpeed: 2
-  _pulseSpeed: 1
-  _minAlpha: 0.2
-  _maxAlpha: 0.9
-  _minLoadTime: 3
 --- !u!4 &234697992
 Transform:
   m_ObjectHideFlags: 0
@@ -564,6 +554,7 @@ GameObject:
   - component: {fileID: 1077146205}
   - component: {fileID: 1077146204}
   - component: {fileID: 1077146203}
+  - component: {fileID: 1077146206}
   m_Layer: 5
   m_Name: Button_Play
   m_TagString: Untagged
@@ -634,9 +625,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 234697991}
-        m_TargetAssemblyTypeName: LoaderSceneLvl, Assembly-CSharp
-        m_MethodName: PlayIntro
+      - m_Target: {fileID: 1077146206}
+        m_TargetAssemblyTypeName: HomeButton, Assembly-CSharp
+        m_MethodName: LoadLevel1
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -684,6 +675,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1077146201}
   m_CullTransparentMesh: 1
+--- !u!114 &1077146206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1077146201}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 965994118b1db22468720051e7375441, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HomeButton
 --- !u!1001 &1215864660
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2082,11 +2085,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2224578553684746662, guid: 1172dc35f165e5047b7b9be2c05573b1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: PlayIntro
+      value: LoadLevel1
       objectReference: {fileID: 0}
     - target: {fileID: 2224578553684746662, guid: 1172dc35f165e5047b7b9be2c05573b1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: LoaderSceneLvl, Assembly-CSharp
+      value: HomeButton, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 2224578553684746662, guid: 1172dc35f165e5047b7b9be2c05573b1, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName

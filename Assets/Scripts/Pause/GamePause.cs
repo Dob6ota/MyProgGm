@@ -7,6 +7,7 @@ public class GamePause : MonoBehaviour
     [SerializeField] private PlayerInput _input;
 
     public bool IsPaused = false;
+    public bool IsGameOver = false; // <-- новый флаг
     public static bool EscConsumedThisFrame = false;
 
     private void Awake()
@@ -18,6 +19,7 @@ public class GamePause : MonoBehaviour
     {
         Time.timeScale = 1f;
         IsPaused = false;
+        IsGameOver = false;
     }
 
     private void LateUpdate()
@@ -40,6 +42,7 @@ public class GamePause : MonoBehaviour
 
     public void Resume()
     {
+        if (IsGameOver) return; // <-- при смерти не даём снять паузу
         if (!IsPaused) return;
 
         IsPaused = false;

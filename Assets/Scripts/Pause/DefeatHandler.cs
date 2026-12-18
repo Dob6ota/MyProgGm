@@ -24,6 +24,9 @@ public class DefeatHandler : MonoBehaviour
             _defeatText.SetActive(true);
 
         if (_pauseGame)
+        {
+            GamePause.Instance.IsGameOver = true;
             GamePause.Instance.Pause();
+        }
     }
 }
