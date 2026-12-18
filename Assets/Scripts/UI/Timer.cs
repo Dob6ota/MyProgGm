@@ -1,27 +1,23 @@
 using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
 
 public class Timer : MonoBehaviour
 {
-    public TMP_Text timerText;
+    [SerializeField] private TMP_Text _timerText;
 
-    public float time;
-    private int lastMinute = 0;
+    public float TimePassed = 0f;
 
-    void Update()
+    private void Update()
     {
-        time += Time.deltaTime;
+        // Стоим, если игра на паузе или время остановлено
+        if (Time.timeScale == 0f) return;
+        if (GamePause.Instance != null && GamePause.Instance.IsPaused) return;
 
-        int minutes = (int)(time / 60);
-        int seconds = (int)(time % 60);
+        TimePassed += Time.deltaTime;
 
-        timerText.text = minutes.ToString("00") + ":" + seconds.ToString("00");
+        int minutes = (int)(TimePassed / 60);
+        int seconds = (int)(TimePassed % 60);
 
-        if (minutes > lastMinute)
-        {
-            lastMinute = minutes;
-            Debug.Log("Наступила новая минута!");
-        }
+        _timerText.text = minutes.ToString("00") + ":" + seconds.ToString("00");
     }
 }

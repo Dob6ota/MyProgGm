@@ -28,6 +28,7 @@ public class HealthBarUI : MonoBehaviour
     private void UpdateBar(float current, float max)
     {
         if (max <= 0) return;
+
         float percent = Mathf.Clamp01(current / max);
 
         Vector2 anchorMax = _redRect.anchorMax;

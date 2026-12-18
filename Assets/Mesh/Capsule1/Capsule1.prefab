@@ -10,8 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8963902612920633963}
   - component: {fileID: 1788639331523826881}
-  - component: {fileID: 2270185998508266602}
-  m_Layer: 0
+  - component: {fileID: 5359461564578155371}
+  m_Layer: 8
   m_Name: deadZone
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -54,7 +54,7 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 15.57
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &2270185998508266602
+--- !u!114 &5359461564578155371
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -63,10 +63,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1022955976130695162}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c086da228d9b9374499e970d74fe9236, type: 3}
+  m_Script: {fileID: 11500000, guid: cd49ed89f9647ce409774dbd80a4f8f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDetection
-  _enemyAI: {fileID: 8664815190162280469}
+  _enemyAI: {fileID: 8582211275446440154}
 --- !u!1 &3735484127593259682
 GameObject:
   m_ObjectHideFlags: 0
@@ -77,7 +77,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6686475327772126165}
   - component: {fileID: 6683725625533951811}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: AttackZone
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -133,12 +133,14 @@ GameObject:
   - component: {fileID: 8257969184829188230}
   - component: {fileID: 3952927505022526854}
   - component: {fileID: 7826654419171856439}
-  - component: {fileID: 8664815190162280469}
   - component: {fileID: 6697555657300502435}
-  - component: {fileID: 2065609238385571728}
-  - component: {fileID: 5582987764535510841}
-  - component: {fileID: 8267090604477756138}
-  m_Layer: 0
+  - component: {fileID: 6561727455728397138}
+  - component: {fileID: 5270195546910680955}
+  - component: {fileID: 8817276006912319789}
+  - component: {fileID: 2599629236371577282}
+  - component: {fileID: 8582211275446440154}
+  - component: {fileID: 4390449293623343842}
+  m_Layer: 8
   m_Name: Capsule1
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -270,26 +272,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
---- !u!114 &8664815190162280469
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3826603618375840151}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 553b7e18877a23f4d928c4fc5de87058, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
-  _points:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  _player: {fileID: 0}
-  _base: {fileID: 0}
-  _swordAttack: {fileID: 8267090604477756138}
 --- !u!195 &6697555657300502435
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -312,7 +294,7 @@ NavMeshAgent:
   m_BaseOffset: 1
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
---- !u!114 &2065609238385571728
+--- !u!114 &6561727455728397138
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -321,24 +303,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 3826603618375840151}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 125e3b9f0d41c184a8c3ab058438785f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Damage
-  _damage: 10
---- !u!114 &5582987764535510841
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3826603618375840151}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9ecd0aad9c1ea1143bde8ad554de0252, type: 3}
+  m_Script: {fileID: 11500000, guid: 48d551b842cbf60469e58c90a3bdddf0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  _hp: 100
---- !u!114 &8267090604477756138
+  _maxHP: 100
+--- !u!114 &5270195546910680955
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -347,15 +316,76 @@ MonoBehaviour:
   m_GameObject: {fileID: 3826603618375840151}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3982df875eca5b46b781344d0e992e9, type: 3}
+  m_Script: {fileID: 11500000, guid: f0478706613064d45a6db55cb7c5e478, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DestroyOnDeath
+  _health: {fileID: 6561727455728397138}
+--- !u!114 &8817276006912319789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3826603618375840151}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffa7b955e30dfba42943d3bde1b90dfc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyReward
+  _health: {fileID: 6561727455728397138}
+  _playerMoney: {fileID: 0}
+  _coins: 1
+--- !u!114 &2599629236371577282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3826603618375840151}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4f69bc2687bf6f41bdf99ac9a5f1652, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwordAttack
   _sword: {fileID: 7451279057235702286}
-  _hitbox: {fileID: 6683725625533951811}
-  _damage: {fileID: 2065609238385571728}
-  _isPlayer: 0
+  _damage: 10
+  _radius: 0.5
+  _range: 3
+  _cooldown: 0.5
+  _hitMask:
+    serializedVersion: 2
+    m_Bits: 192
   _audioSource: {fileID: 0}
-  _hitSound: {fileID: 8300000, guid: 8ebe4d80c5a14ad488b8d29e49beb52f, type: 3}
+  _hitSound: {fileID: 8300000, guid: 57db16afd27aff44f9b02197c120f357, type: 3}
+--- !u!114 &8582211275446440154
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3826603618375840151}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e9bcd1c46833d343a31237b94d35632, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
+  _swordAttack: {fileID: 2599629236371577282}
+  _attackPlayerDistance: 1.7
+  _attackBaseDistance: 2
+  _pointReachedDistance: 0.5
+--- !u!114 &4390449293623343842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3826603618375840151}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd49ed89f9647ce409774dbd80a4f8f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDetection
+  _enemyAI: {fileID: 8582211275446440154}
 --- !u!1001 &6981419103804855781
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -423,6 +453,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 437b17e5dc812884fb415e5303d436bb, type: 3}
       propertyPath: m_Name
       value: Sword_Low_Done (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 437b17e5dc812884fb415e5303d436bb, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
