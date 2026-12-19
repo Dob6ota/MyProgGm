@@ -136,7 +136,6 @@ GameObject:
   - component: {fileID: 6697555657300502435}
   - component: {fileID: 6561727455728397138}
   - component: {fileID: 5270195546910680955}
-  - component: {fileID: 8817276006912319789}
   - component: {fileID: 2599629236371577282}
   - component: {fileID: 8582211275446440154}
   - component: {fileID: 4390449293623343842}
@@ -320,21 +319,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestroyOnDeath
   _health: {fileID: 6561727455728397138}
---- !u!114 &8817276006912319789
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3826603618375840151}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ffa7b955e30dfba42943d3bde1b90dfc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyReward
-  _health: {fileID: 6561727455728397138}
-  _playerMoney: {fileID: 0}
-  _coins: 1
 --- !u!114 &2599629236371577282
 MonoBehaviour:
   m_ObjectHideFlags: 0

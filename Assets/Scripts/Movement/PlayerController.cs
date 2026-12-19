@@ -10,7 +10,6 @@ public class PlayerController : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
     }
 
-    // Удобный метод: выключить/включить управление из любого места
     public void SetInputEnabled(bool enabled)
     {
         if (_input != null)
